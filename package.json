@@ -1,6 +1,6 @@
 {
   "name": "@mohmad-dev/arabify-js",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript toolkit for Arabic text normalization, numeral conversion, Arab phone validation, SEO slugify, and smart client-side Arabic search.",
   "keywords": [
     "arabic",
@@ -50,7 +50,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"

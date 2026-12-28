@@ -67,7 +67,11 @@ export function isValidArabPhone(
   const normalized = normalizeArabPhone(phone);
 
   return countries.some((code) => {
-    const pattern = PHONE_PATTERNS[code];
+    // Own-property check only: PHONE_PATTERNS["constructor"] would
+    // otherwise resolve to the inherited Object constructor (no .test).
+    const pattern = Object.hasOwn(PHONE_PATTERNS, code)
+      ? PHONE_PATTERNS[code]
+      : undefined;
     return pattern !== undefined && pattern.test(normalized);
   });
 }

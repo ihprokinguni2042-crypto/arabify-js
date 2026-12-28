@@ -103,3 +103,12 @@ describe('arabicSlugify & matchesArabic', () => {
     expect(matchesArabic('القاهرة', '   ')).toBe(true);
   });
 });
+
+describe('prototype-lookup safety', () => {
+  it('treats inherited Object.prototype names as unknown country codes', () => {
+    for (const code of ['constructor', 'toString', '__proto__'] as never[]) {
+      expect(isValidArabPhone('+201012345678', [code])).toBe(false);
+    }
+    expect(isValidArabPhone('+201012345678', ['EG'])).toBe(true);
+  });
+});
